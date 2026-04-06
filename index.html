@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Julie Facer — The Cutting Codes</title>
+  <meta name="description" content="Online haircutting education for professional stylists. Master bobs, pixies, layers and more with Julie Facer — short hair's biggest educator." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:    #faf6f1;
+      --cream-dk: #f0e9e0;
+      --cream-bd: #e2d8cd;
+      --ink:      #1c1916;
+      --ink-lt:   #3d3630;
+      --muted:    #8c7b6e;
+      --rose:     #b96b7e;
+      --rose-lt:  #d4899b;
+      --rose-bg:  #f7eaed;
+      --warm:     #c4844a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: normal;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ─── Utility ── */
+    .label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-family: 'Helvetica Neue', sans-serif;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 30px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-family: 'Helvetica Neue', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      background: transparent;
+    }
+    .btn:hover { background: var(--ink); color: var(--cream); }
+
+    .btn-fill {
+      background: var(--ink);
+      color: var(--cream);
+      border-color: var(--ink);
+    }
+    .btn-fill:hover { background: var(--ink-lt); border-color: var(--ink-lt); color: var(--cream); }
+
+    .btn-rose {
+      background: var(--rose);
+      color: #fff;
+      border-color: var(--rose);
+    }
+    .btn-rose:hover { background: var(--rose-lt); border-color: var(--rose-lt); color: #fff; }
+
+    .btn-sm { padding: 10px 20px; font-size: 11px; }
+
+    /* ─── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(250,246,241,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--cream-bd);
+      transition: border-color 0.3s;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .nav-logo-name {
+      font-family: Georgia, serif;
+      font-size: 16px;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+    .nav-logo-sub {
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rose);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--ink);
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--cream);
+      border-top: 1px solid var(--cream-bd);
+      padding: 20px 28px 24px;
+      gap: 0;
+    }
+    .mobile-menu a {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-lt);
+      padding: 14px 0;
+      border-bottom: 1px solid var(--cream-bd);
+    }
+    .mobile-menu.open { display: flex; }
+
+    /* ─── Hero ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      align-items: center;
+      padding-top: 66px;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      padding: 80px 48px 80px 28px;
+      max-width: 680px;
+      padding-left: calc((100vw - 1120px) / 2 + 28px);
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .hero-kicker-line {
+      width: 28px;
+      height: 1.5px;
+      background: var(--rose);
+    }
+
+    .hero-h1 {
+      font-size: clamp(44px, 4.8vw, 72px);
+      margin-bottom: 32px;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--rose);
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 400px;
+      line-height: 1.75;
+      margin-bottom: 40px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .direct-badge {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--rose);
+      border: 1px solid var(--rose-lt);
+      background: var(--rose-bg);
+      padding: 7px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .direct-badge::before { content: '✓'; }
+
+    .hero-right {
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .hero-pull-quote {
+      position: absolute;
+      bottom: 48px;
+      left: -20px;
+      background: var(--rose);
+      color: #fff;
+      padding: 16px 24px;
+      max-width: 260px;
+    }
+    .hero-pull-quote p {
+      font-family: Georgia, serif;
+      font-size: 15px;
+      font-style: italic;
+      line-height: 1.5;
+    }
+    .hero-pull-quote span {
+      display: block;
+      margin-top: 8px;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    /* ─── Classes ── */
+    #classes {
+      padding: 100px 0;
+      border-top: 1px solid var(--cream-bd);
+    }
+
+    .classes-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 64px;
+      gap: 24px;
+      flex-wrap: wrap;
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 32px;
+    }
+
+    .classes-header-left h2 {
+      font-size: clamp(36px, 4.5vw, 60px);
+      margin-top: 10px;
+    }
+
+    /* Editorial list-style class layout */
+    .class-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .class-row {
+      display: grid;
+      grid-template-columns: 40px 1fr auto;
+      gap: 24px;
+      align-items: start;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--cream-bd);
+      transition: background 0.2s;
+      position: relative;
+    }
+    .class-row:hover { background: var(--cream-dk); margin: 0 -28px; padding-left: 28px; padding-right: 28px; }
+
+    .class-num {
+      font-family: Georgia, serif;
+      font-size: 13px;
+      color: var(--muted);
+      padding-top: 4px;
+    }
+
+    .class-body { display: flex; flex-direction: column; gap: 10px; }
+
+    .class-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border: 1px solid;
+      font-family: 'Helvetica Neue', sans-serif;
+    }
+    .badge-live   { color: var(--rose); border-color: var(--rose-lt); background: var(--rose-bg); }
+    .badge-zoom   { color: var(--muted); border-color: var(--cream-bd); }
+    .badge-rec    { color: var(--warm); border-color: rgba(196,132,74,0.35); background: rgba(196,132,74,0.07); }
+    .badge-free   { color: #5a9e7e; border-color: rgba(90,158,126,0.3); background: rgba(90,158,126,0.06); }
+    .badge-bundle { color: var(--ink); border-color: var(--ink); background: var(--cream-dk); }
+    .badge-tbd    { color: var(--muted); border-color: var(--cream-bd); }
+
+    .class-name {
+      font-family: Georgia, serif;
+      font-size: 24px;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .class-desc {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 540px;
+      line-height: 1.7;
+    }
+
+    .class-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .class-meta span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .class-meta span::before { content: '—'; color: var(--rose); }
+
+    .class-tickets {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ticket-item {
+      display: flex;
+      gap: 12px;
+      align-items: baseline;
+      font-size: 13px;
+    }
+    .ticket-label { color: var(--muted); }
+    .ticket-note { font-size: 11px; color: var(--muted); }
+
+    .class-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      min-width: 120px;
+      padding-top: 6px;
+    }
+
+    .class-price {
+      font-family: Georgia, serif;
+      font-size: 28px;
+      color: var(--ink);
+      text-align: right;
+      line-height: 1;
+    }
+    .class-price small {
+      display: block;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-top: 4px;
+    }
+    .class-price.tbd {
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    /* Featured row — All Access */
+    .class-row.featured {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 40px 28px;
+      margin: 0 -28px;
+    }
+    .class-row.featured .class-name { color: var(--cream); }
+    .class-row.featured .class-desc { color: rgba(250,246,241,0.65); }
+    .class-row.featured .class-meta { color: rgba(250,246,241,0.5); }
+    .class-row.featured .class-num { color: rgba(250,246,241,0.35); }
+    .class-row.featured .class-price { color: var(--cream); }
+    .class-row.featured .class-price small { color: rgba(250,246,241,0.5); }
+    .class-row.featured:hover { background: var(--ink-lt); margin: 0 -28px; }
+    .class-row.featured .btn {
+      border-color: rgba(250,246,241,0.6);
+      color: var(--cream);
+    }
+    .class-row.featured .btn:hover { background: var(--cream); color: var(--ink); }
+
+    /* ─── About ── */
+    #about {
+      padding: 100px 0;
+      background: var(--cream-dk);
+      border-top: 1px solid var(--cream-bd);
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 5fr 6fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-img-col { position: relative; }
+
+    .about-img {
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      border: 1px solid var(--cream-bd);
+    }
+    .about-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .about-accent-box {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      background: var(--rose);
+      color: #fff;
+      padding: 24px 28px;
+      width: 200px;
+    }
+    .about-accent-box .num {
+      font-family: Georgia, serif;
+      font-size: 42px;
+      line-height: 1;
+    }
+    .about-accent-box .num-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.8;
+      margin-top: 4px;
+    }
+
+    .about-text .label { margin-bottom: 14px; display: block; }
+
+    .about-text h2 {
+      font-size: clamp(32px, 3.5vw, 48px);
+      margin-bottom: 24px;
+    }
+
+    .about-text p {
+      font-size: 16px;
+      color: var(--ink-lt);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .about-text p:last-of-type { margin-bottom: 32px; }
+
+    .about-sig {
+      font-family: Georgia, serif;
+      font-size: 28px;
+      font-style: italic;
+      color: var(--rose);
+      margin-bottom: 4px;
+    }
+    .about-sig-title {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ─── Free Resources ── */
+    #resources {
+      padding: 100px 0;
+      border-top: 1px solid var(--cream-bd);
+    }
+
+    .resources-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .resources-left h2 {
+      font-size: clamp(32px, 3.5vw, 50px);
+      margin: 12px 0 20px;
+    }
+
+    .resources-left p {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 420px;
+      margin-bottom: 36px;
+    }
+
+    .resource-items { display: flex; flex-direction: column; gap: 0; }
+
+    .resource-item {
+      display: flex;
+      gap: 18px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--cream-bd);
+      align-items: flex-start;
+    }
+    .resource-item:first-child { border-top: 1px solid var(--cream-bd); }
+
+    .resource-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--rose-bg);
+      color: var(--rose);
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    .resource-title {
+      font-family: Georgia, serif;
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+    .resource-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* Signup */
+    .signup-box {
+      background: var(--cream-dk);
+      border: 1px solid var(--cream-bd);
+      padding: 44px 40px;
+    }
+
+    .signup-box h3 {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .signup-box > p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .signup-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .signup-form input {
+      background: var(--cream);
+      border: 1px solid var(--cream-bd);
+      color: var(--ink);
+      padding: 14px 18px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    .signup-form input::placeholder { color: var(--muted); }
+    .signup-form input:focus { border-color: var(--rose); }
+
+    .signup-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ─── Testimonials ── */
+    #testimonials {
+      padding: 100px 0;
+      background: var(--cream-dk);
+      border-top: 1px solid var(--cream-bd);
+    }
+
+    .testi-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 56px;
+      gap: 24px;
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 28px;
+    }
+
+    .testi-header h2 {
+      font-size: clamp(32px, 4vw, 52px);
+      margin-top: 10px;
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .testi-card {
+      background: var(--cream);
+      border: 1px solid var(--cream-bd);
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .testi-stars {
+      color: var(--rose);
+      font-size: 13px;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .testi-text {
+      font-family: Georgia, serif;
+      font-size: 16px;
+      font-style: italic;
+      color: var(--ink-lt);
+      line-height: 1.8;
+      flex-grow: 1;
+      margin-bottom: 24px;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--cream-bd);
+    }
+
+    .testi-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--cream-bd);
+      flex-shrink: 0;
+    }
+
+    .testi-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .testi-role { font-size: 12px; color: var(--muted); }
+
+    /* ─── Footer ── */
+    footer {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 60px 0 32px;
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(250,246,241,0.1);
+    }
+
+    .footer-logo-name {
+      font-family: Georgia, serif;
+      font-size: 18px;
+      letter-spacing: 0.02em;
+    }
+    .footer-logo-sub {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose-lt);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .footer-brand p {
+      font-size: 14px;
+      color: rgba(250,246,241,0.5);
+      margin-top: 16px;
+      max-width: 260px;
+      line-height: 1.7;
+    }
+
+    .footer-col h4 {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose-lt);
+      margin-bottom: 20px;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-weight: normal;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .footer-links a {
+      font-size: 14px;
+      color: rgba(250,246,241,0.55);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--cream); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 28px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-copy { font-size: 12px; color: rgba(250,246,241,0.35); }
+    .footer-legal { display: flex; gap: 20px; }
+    .footer-legal a { font-size: 12px; color: rgba(250,246,241,0.35); transition: color 0.2s; }
+    .footer-legal a:hover { color: var(--cream); }
+
+    /* ─── Responsive ── */
+    @media (max-width: 1024px) {
+      #hero { grid-template-columns: 3fr 2fr; }
+      .hero-left { padding-left: 28px; }
+      .about-inner { grid-template-columns: 1fr 1fr; gap: 48px; }
+      .testi-grid { grid-template-columns: 1fr 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      #hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 60px 28px 48px; max-width: none; }
+      .hero-right { height: 56vw; min-height: 300px; }
+      .hero-pull-quote { left: 16px; bottom: 16px; }
+      .about-inner { grid-template-columns: 1fr; }
+      .about-accent-box { right: 16px; }
+      .resources-inner { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 36px; }
+      .class-row { grid-template-columns: 32px 1fr; }
+      .class-cta { flex-direction: row; align-items: center; grid-column: 2; }
+      .nav-links, .nav-cta-desktop { display: none; }
+      .hamburger { display: flex; }
+      .classes-header { flex-direction: column; align-items: flex-start; }
+      .testi-header { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-h1 { font-size: 44px; }
+      .hero-h1-italic { font-size: 42px; }
+      .about-accent-box { position: static; margin-top: 16px; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ NAV ══ -->
+  <nav id="main-nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-logo">
+          <span class="nav-logo-name">Julie Facer</span>
+          <span class="nav-logo-sub">The Cutting Codes</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#classes">Classes</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#resources">Free Resources</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+        </ul>
+        <div class="nav-cta-desktop">
+          <a href="#classes" class="btn btn-fill btn-sm">Browse Classes</a>
+        </div>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#classes" onclick="closeMobile()">Classes</a>
+      <a href="#about" onclick="closeMobile()">About</a>
+      <a href="#resources" onclick="closeMobile()">Free Resources</a>
+      <a href="#testimonials" onclick="closeMobile()">Reviews</a>
+      <a href="#classes" onclick="closeMobile()" style="color: var(--rose);">Browse Classes →</a>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <section id="hero">
+    <div class="hero-left">
+      <div class="hero-kicker">
+        <div class="hero-kicker-line"></div>
+        <span class="label">Online Education for Stylists</span>
+      </div>
+      <h1 class="hero-h1">Decode<em>every cut.</em></h1>
+      <p class="hero-sub">
+        Julie Facer teaches you the <em>why</em> behind every bob, pixie, and layer — so you can execute with confidence on every client, every time.
+      </p>
+      <div class="hero-actions">
+        <a href="#classes" class="btn btn-fill">Browse Classes</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="julie.jpg" alt="Julie Facer — Short Hair Educator" />
+      <div class="hero-pull-quote">
+        <p>"Your resident short hair cutting expert — and a stylist just like you."</p>
+        <span>— Julie Facer</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CLASSES ══ -->
+  <section id="classes">
+    <div class="container">
+      <div class="classes-header">
+        <div class="classes-header-left">
+          <span class="label">The Cutting Codes</span>
+          <h2>Classes &amp; Education</h2>
+        </div>
+      </div>
+
+      <div class="class-list">
+
+        <!-- French Bob -->
+        <div class="class-row">
+          <div class="class-num">01</div>
+          <div class="class-body">
+            <div class="class-badges">
+              <span class="badge badge-live">Live</span>
+              <span class="badge badge-zoom">Zoom</span>
+            </div>
+            <div class="class-name">French Bob Class</div>
+            <div class="class-desc">A deep dive into the French bob — elevation, weight lines, and the disconnection that makes it feel effortless. Learn to build it from scratch and execute it confidently on any head shape.</div>
+            <div class="class-meta">
+              <span>May 17 · 2 Hours</span>
+              <span>Live via Zoom</span>
+            </div>
+            <div class="class-tickets">
+              <div class="ticket-item">
+                <span class="ticket-label">Basic seat</span>
+                <span class="ticket-note">— 10-day recording access</span>
+              </div>
+              <div class="ticket-item">
+                <span class="ticket-label">Extended seat</span>
+                <span class="ticket-note">— Lifetime recording + 60-min bonus session</span>
+              </div>
+            </div>
+          </div>
+          <div class="class-cta">
+            <div class="class-price">$195<small>per seat</small></div>
+            <a href="#" class="btn btn-sm">Book Now</a>
+          </div>
+        </div>
+
+        <!-- Stacked Bob -->
+        <div class="class-row">
+          <div class="class-num">02</div>
+          <div class="class-body">
+            <div class="class-badges">
+              <span class="badge badge-live">Live</span>
+              <span class="badge badge-zoom">Zoom</span>
+            </div>
+            <div class="class-name">Stacked Bob Class</div>
+            <div class="class-desc">Master the stacked bob — graduation, nape stacking, and how to create that signature fullness in the back. Enrolling now.</div>
+            <div class="class-meta">
+              <span>Enrolling Now</span>
+              <span>Live via Zoom</span>
+            </div>
+          </div>
+          <div class="class-cta">
+            <div class="class-price">$195<small>per seat</small></div>
+            <a href="#" class="btn btn-sm">Book Now</a>
+          </div>
+        </div>
+
+        <!-- Stacked Bob Touch Up -->
+        <div class="class-row">
+          <div class="class-num">03</div>
+          <div class="class-body">
+            <div class="class-badges">
+              <span class="badge badge-rec">Recorded</span>
+            </div>
+            <div class="class-name">Stacked Bob Touch Up Class</div>
+            <div class="class-desc">Focused on the maintenance cut — keeping the stacked bob sharp between full appointments. Precision, speed, and client retention in one class.</div>
+          </div>
+          <div class="class-cta">
+            <div class="class-price">$195<small>per seat</small></div>
+            <a href="#" class="btn btn-sm">Book Now</a>
+          </div>
+        </div>
+
+        <!-- Pixie -->
+        <div class="class-row">
+          <div class="class-num">04</div>
+          <div class="class-body">
+            <div class="class-badges">
+              <span class="badge badge-rec">Recorded</span>
+            </div>
+            <div class="class-name">Pixie Class</div>
+            <div class="class-desc">The cut stylists fear most. Julie breaks the pixie into repeatable sections — from the bang through the nape — so you can execute it consistently, every time.</div>
+          </div>
+          <div class="class-cta">
+            <div class="class-price">$195<small>per seat</small></div>
+            <a href="#" class="btn btn-sm">Book Now</a>
+          </div>
+        </div>
+
+        <!-- Pixie Bob -->
+        <div class="class-row">
+          <div class="class-num">05</div>
+          <div class="class-body">
+            <div class="class-badges">
+              <span class="badge badge-rec">Recorded</span>
+            </div>
+            <div class="class-name">Pixie Bob Class</div>
+            <div class="class-desc">The transition zone between a pixie and a bob. Learn to manipulate length and weight to build a cut that works with any texture and any head shape.</div>
+          </div>
+          <div class="class-cta">
+            <div class="class-price">$195<small>per seat</small></div>
+            <a href="#" class="btn btn-sm">Book Now</a>
+          </div>
+        </div>
+
+        <!-- Layers & Texture -->
+        <div class="class-row">
+          <div class="class-num">06</div>
+          <div class="class-body">
+            <div class="class-badges">
+              <span class="badge badge-rec">Recorded</span>
+            </div>
+            <div class="class-name">Layers &amp; Texture Class</div>
+            <div class="class-desc">Layering is a system, not a trick. Cover point cutting, slide cutting, and texturizing methods that create movement without sacrificing weight distribution.</div>
+          </div>
+          <div class="class-cta">
+            <div class="class-price">$195<small>per seat</small></div>
+            <a href="#" class="btn btn-sm">Book Now</a>
+          </div>
+        </div>
+
+        <!-- CN Cutting Demos -->
+        <div class="class-row">
+          <div class="class-num">07</div>
+          <div class="class-body">
+            <div class="class-badges">
+              <span class="badge badge-live">Live</span>
+              <span class="badge badge-rec">Recorded</span>
+            </div>
+            <div class="class-name">CN Cutting Demos &amp; Calls</div>
+            <div class="class-desc">Monthly cutting demos and live Q&A calls. Watch Julie work through real client hair, ask questions in real time, and sharpen your eye for detail.</div>
+          </div>
+          <div class="class-cta">
+            <div class="class-price tbd">Pricing<br>Coming Soon</div>
+            <a href="#" class="btn btn-sm">Join Waitlist</a>
+          </div>
+        </div>
+
+        <!-- All Access Pass — featured dark row -->
+        <div class="class-row featured">
+          <div class="class-num">✦</div>
+          <div class="class-body">
+            <div class="class-badges">
+              <span class="badge badge-bundle">Full Bundle</span>
+              <span class="badge badge-live">Live + Recorded</span>
+            </div>
+            <div class="class-name">All Access Pass</div>
+            <div class="class-desc">Every class. Every demo. Every call. The All Access Pass is built for the stylist ready to go all in — includes all current and future releases at one price.</div>
+          </div>
+          <div class="class-cta">
+            <div class="class-price tbd" style="color: rgba(250,246,241,0.6)">Pricing<br>Coming Soon</div>
+            <a href="#" class="btn btn-sm">Join Waitlist</a>
+          </div>
+        </div>
+
+        <!-- Free Resources -->
+        <div class="class-row">
+          <div class="class-num">✦</div>
+          <div class="class-body">
+            <div class="class-badges">
+              <span class="badge badge-free">Free</span>
+            </div>
+            <div class="class-name">Free Resources</div>
+            <div class="class-desc">Technique tips, demos, and cutting breakdowns — no purchase required. Get a feel for how Julie teaches before you commit to a full class.</div>
+          </div>
+          <div class="class-cta">
+            <div class="class-price" style="color: #5a9e7e; font-size:22px;">Free<small>no ticket needed</small></div>
+            <a href="#resources" class="btn btn-sm" style="border-color: #5a9e7e; color: #5a9e7e;">Access Now</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ABOUT ══ -->
+  <section id="about">
+    <div class="container">
+      <div class="about-inner">
+        <div class="about-img-col">
+          <div class="about-img">
+            <img src="julie.jpg" alt="Julie Facer" />
+          </div>
+          <div class="about-accent-box">
+            <div class="num">5+</div>
+            <div class="num-label">Years Educating</div>
+          </div>
+        </div>
+        <div class="about-text">
+          <span class="label">The Educator</span>
+          <h2>I've been where you are. I know where you want to go.</h2>
+          <p>
+            Hi, I'm Julie — your resident short hair cutting expert. I've been doing hair for 18 years, run my own salon suite, and have spent the last 5 years teaching stylists how to master short cuts with confidence.
+          </p>
+          <p>
+            I started educating because I realized I'd built systems and processes in my head that I'd learned from my own mistakes — and I knew other stylists deserved that shortcut. I teach the <em>why</em> behind every cut, not just the how. Because when you understand the why, you can adapt to every head that sits in your chair.
+          </p>
+          <p>
+            I'm always available for custom classes, 1-on-1 sessions, and anything else you need to sharpen your craft. Reach out — I'm a stylist just like you.
+          </p>
+          <div class="about-sig">Julie Facer</div>
+          <div class="about-sig-title">Hairstylist · Educator · Short Hair Specialist</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FREE RESOURCES ══ -->
+  <section id="resources">
+    <div class="container">
+      <div class="resources-inner">
+        <div class="resources-left">
+          <span class="label">No Cost, No Catch</span>
+          <h2>Free content to sharpen your craft.</h2>
+          <p>Before you book a class, get a feel for how Julie teaches. Free demos, tips, and technique breakdowns — available now, no signup required.</p>
+          <div class="resource-items">
+            <div class="resource-item">
+              <div class="resource-icon">▶</div>
+              <div>
+                <div class="resource-title">Free Cutting Demos</div>
+                <div class="resource-desc">Short-form technique videos on common problem areas and quick wins at the chair.</div>
+              </div>
+            </div>
+            <div class="resource-item">
+              <div class="resource-icon">◈</div>
+              <div>
+                <div class="resource-title">Technique Breakdowns</div>
+                <div class="resource-desc">Visual guides on sectioning, elevation, and weight line fundamentals — explained clearly.</div>
+              </div>
+            </div>
+            <div class="resource-item">
+              <div class="resource-icon">✉</div>
+              <div>
+                <div class="resource-title">Community Updates</div>
+                <div class="resource-desc">First access to new classes, early-bird pricing, and live Q&A sessions.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="signup-box">
+            <h3>Start with the free stuff.</h3>
+            <p>Drop your email and Julie will send you access to the free resource library, plus keep you in the loop on what's coming next.</p>
+            <div class="signup-form">
+              <input type="text" placeholder="Your name" />
+              <input type="email" placeholder="Your email address" />
+              <a href="#" class="btn btn-rose" style="text-align:center;">Get Free Access</a>
+              <p class="signup-note">No spam. Unsubscribe any time. Just good content for stylists who care about their craft.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TESTIMONIALS ══ -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="testi-header">
+        <div>
+          <span class="label">From Working Stylists</span>
+          <h2>What stylists are saying.</h2>
+        </div>
+        <a href="#classes" class="btn btn-sm">Browse Classes</a>
+      </div>
+      <div class="testi-grid">
+
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"I've taken cutting classes before, but nothing clicked until Julie explained the <em>why</em> behind the weight line. I went back to work the next day and the difference was immediate. My clients noticed before I even said anything."</p>
+          <div class="testi-author">
+            <div class="testi-avatar"></div>
+            <div>
+              <div class="testi-name">Sarah M.</div>
+              <div class="testi-role">Independent Stylist — Austin, TX</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"The Pixie Class was worth every dollar. I used to dread those appointments — now I book them confidently. Julie's breakdown of the nape section alone changed how I approach every short cut."</p>
+          <div class="testi-author">
+            <div class="testi-avatar"></div>
+            <div>
+              <div class="testi-name">Kayla T.</div>
+              <div class="testi-role">Salon Owner — Denver, CO</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"I've watched the French Bob class three times. Each time I catch something new. Julie doesn't rush — she explains what she's doing and why, so you actually retain it instead of just copying a look."</p>
+          <div class="testi-author">
+            <div class="testi-avatar"></div>
+            <div>
+              <div class="testi-name">Renee A.</div>
+              <div class="testi-role">Freelance Stylist — Nashville, TN</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-logo-name">Julie Facer</div>
+          <span class="footer-logo-sub">The Cutting Codes</span>
+          <p>Online haircutting education for professional stylists. Every class taught by Julie Facer.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Classes</h4>
+          <ul class="footer-links">
+            <li><a href="#">French Bob</a></li>
+            <li><a href="#">Stacked Bob</a></li>
+            <li><a href="#">Stacked Bob Touch Up</a></li>
+            <li><a href="#">Pixie Class</a></li>
+            <li><a href="#">Pixie Bob</a></li>
+            <li><a href="#">Layers &amp; Texture</a></li>
+            <li><a href="#">All Access Pass</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul class="footer-links">
+            <li><a href="#about">About Julie</a></li>
+            <li><a href="#resources">Free Resources</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 Julie Facer Education. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    function closeMobile() { mobileMenu.classList.remove('open'); }
+
+    // Subtle entrance animations
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.class-row, .testi-card, .resource-item, .signup-box').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(12px)';
+      el.style.transition = 'opacity 0.45s ease, transform 0.45s ease';
+      obs.observe(el);
+    });
+  </script>
+</body>
+</html>
